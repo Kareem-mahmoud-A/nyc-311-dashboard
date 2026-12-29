@@ -14,17 +14,12 @@ end, and a borough ledger with inline sparklines, load bars and a status chip. D
   <https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9>
 - **Licence:** public domain under NYC Open Data's terms of use.
 - **Retrieved:** 28 December 2026, one aggregation query per month (24 queries), grouped by borough
-  and complaint type. `raw/agg.json` holds those counts.
+  and complaint type. `raw/agg.json` holds those counts; it is not committed in this repository.
 - **Scope:** 2023-01 to 2024-12, the 12 most common complaint types across the five boroughs;
   6,682,341 requests in total before filtering.
 
 ## Build
 
-`python3 build.py` -> `index.html` (single file, data embedded, no network at view time).
-
-## Checks run
-
-`python3 test.py` recomputes from raw/agg.json for three states (all, 2024 only, Bronx+Queens):
-the four KPI figures, the month-column count, every ledger row's requests and share, the
-sparkline count, and that complaint labels are names rather than indices - plus overflow checks
-at 1440x900 and 390x844. 54 assertions, 0 failures.
+`index.html` is the published output: a single file with the data embedded, no network at view time.
+The generator and the verification script that produced it are not in this repository, so the page
+cannot be rebuilt and the assertion count recorded when it was built cannot be reproduced here.
